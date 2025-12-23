@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 7.3 Standards Alignment - Understanding AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            height: 1600px;
+            overflow-y: auto;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.2em;
+        }
+        .header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.95;
+            margin-bottom: 5px;
+        }
+        .header .lesson-info {
+            font-size: 0.95em;
+            opacity: 0.9;
+            font-style: italic;
+        }
+        .content {
+            padding: 30px;
+        }
+        .intro {
+            background: #e8f4f8;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #2196F3;
+            margin-bottom: 30px;
+        }
+        .standards-selector {
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .standards-selector label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+        .standards-selector select {
+            width: 100%;
+            padding: 12px;
+            font-size: 1em;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            background: white;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+        .standards-selector select:hover {
+            border-color: #764ba2;
+        }
+        .standards-selector select:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.1);
+        }
+        .standards-content {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+        .standards-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .standard-section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-left: 4px solid #667eea;
+        }
+        .standard-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        .standard-section h3 {
+            color: #764ba2;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        .standard-item {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 3px solid #9c27b0;
+        }
+        .standard-code {
+            font-weight: 600;
+            color: #764ba2;
+            font-family: 'Courier New', monospace;
+        }
+        .standard-description {
+            margin-top: 8px;
+            color: #555;
+        }
+        .alignment-note {
+            background: #fff3e0;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #ff9800;
+            margin-top: 15px;
+            font-style: italic;
+        }
+        .lesson-mapping {
+            background: #e8f5e9;
+            padding: 12px;
+            border-radius: 5px;
+            margin-top: 10px;
+            border-left: 3px solid #4caf50;
+        }
+        .lesson-mapping strong {
+            color: #2e7d32;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Standards Alignment</h1>
+            <div class="subtitle">Lesson 7.3: AI Writing vs. Human Writing</div>
+            <div class="lesson-info">Chapter 7: AI in Media | Lab Day | Prose Analysis and Editing</div>
+        </header>
+
+        <div class="content">
+            <div class="intro">
+                <strong>Lesson Overview:</strong> Students develop skills for distinguishing AI-generated text from human writing through hands-on experimentation. They prompt Alia to write scenes, compare outputs to passages from <em>The Neolithic</em>, and identify what makes human prose effective. The lesson introduces the "invisibility principle" (good writing disappears so the message lands), identifies common AI artifacts that distract readers, and teaches editing techniques to improve AI-assisted writing. The core insight: distraction is the enemy of communication, regardless of whether writing is AI-generated or human-produced.
+            </div>
+
+            <div class="standards-selector">
+                <label for="standards-dropdown">Select Standards Framework:</label>
+                <select id="standards-dropdown" onchange="showStandards(this.value)">
+                    <option value="">-- Choose State Standards --</option>
+                    <option value="texas">Texas (TEKS)</option>
+                    <option value="california">California</option>
+                    <option value="florida">Florida</option>
+                    <option value="newyork">New York</option>
+                    <option value="pennsylvania">Pennsylvania</option>
+                    <option value="illinois">Illinois</option>
+                    <option value="ohio">Ohio</option>
+                    <option value="georgia">Georgia</option>
+                    <option value="northcarolina">North Carolina</option>
+                    <option value="michigan">Michigan</option>
+                    <option value="virginia">Virginia</option>
+                    <option value="washington">Washington</option>
+                    <option value="mississippi">Mississippi</option>
+                    <option value="ccss">Common Core State Standards (CCSS) - ELA</option>
+                    <option value="iste">ISTE Standards for Students</option>
+                    <option value="csta">CSTA K-12 Computer Science Standards</option>
+                    <option value="c3">C3 Framework for Social Studies</option>
+                </select>
+            </div>
+
+            <!-- Texas TEKS -->
+            <div id="texas" class="standards-content">
+                <div class="standard-section">
+                    <h2>Texas Essential Knowledge and Skills (TEKS)</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.3 addresses English language arts standards through close reading, craft analysis, and revision skills, with technology applications standards addressing AI tool evaluation.
+                    </div>
+                    
+                    <h3>English Language Arts - Grade 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.110.36.b.5</div>
+                        <div class="standard-description">Analyze how the author's use of language achieves specific purposes.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students analyze how The Neolithic passages achieve effective communication through specific techniques: sensory detail, restraint, unexpected observations, earned callbacks. They contrast this with AI's generic language patterns.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.110.36.b.9</div>
+                        <div class="standard-description">Analyze the author's purpose and message within a text.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students analyze how human authors embed purpose and meaning in prose—something AI struggles to achieve. The "what is this really about?" question from 7.2 extends to prose analysis.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.110.36.c.10</div>
+                        <div class="standard-description">Revise drafts to improve clarity, development, organization, style, word choice, and sentence variety.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students learn specific revision techniques for AI output: replacing generic emotion with specific sensation, cutting hedging, swapping overwrought metaphor for concrete detail, adding unexpected observations.</div>
+                    </div>
+                    
+                    <h3>Technology Applications</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">TECH.126.12.c.5</div>
+                        <div class="standard-description">Analyze and evaluate the social and ethical impact of technology.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students evaluate AI writing tools—recognizing both their utility and limitations. The lesson reframes evaluation from moral judgment ("cheating") to functional assessment ("effective communication").</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- California Standards -->
+            <div id="california" class="standards-content">
+                <div class="standard-section">
+                    <h2>California State Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.3 addresses English language arts standards for reading literature, writing, and language through craft analysis and revision practice.
+                    </div>
+                    
+                    <h3>English Language Arts - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.RL.11-12.4</div>
+                        <div class="standard-description">Determine the meaning of words and phrases as they are used in the text, including figurative and connotative meanings; analyze the impact of specific word choices on meaning and tone.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students analyze word choices in The Neolithic passages versus AI output—contrasting "Altai's warmth against his leg" with AI's likely "loyal companion's presence." Specific word choices create meaning; generic choices create emptiness.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.RL.11-12.5</div>
+                        <div class="standard-description">Analyze how an author's choices concerning how to structure specific parts of a text contribute to its overall structure and meaning.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students analyze structural choices: restraint (not hunting when prey is available), brevity ("Treen had arrived"), understatement at climax. These choices create meaning that AI's predictable structures miss.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.W.11-12.5</div>
+                        <div class="standard-description">Develop and strengthen writing as needed by planning, revising, editing, rewriting, or trying a new approach.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students learn to revise AI-generated drafts using specific techniques: cutting hedging, adding specificity, finding stakes. Revision transforms competent-but-flat prose into effective communication.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Florida Standards -->
+            <div id="florida" class="standards-content">
+                <div class="standard-section">
+                    <h2>Florida B.E.S.T. Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.3 addresses English language arts standards through literary analysis, craft study, and revision practice.
+                    </div>
+                    
+                    <h3>English Language Arts - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.11.R.1.1</div>
+                        <div class="standard-description">Analyze how key elements enhance or add layers of meaning and/or style in a literary text.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students analyze how elements in The Neolithic passages add meaning: the dog's interiority, thematic irony made physical, dignity under destruction. These layers are precisely what AI output lacks.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.11.R.3.1</div>
+                        <div class="standard-description">Analyze an author's choices in structure, language, and point of view to determine how they shape meaning.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students analyze authorial choices: showing the scene through Altai's confusion, compressing character into a sentence, using restraint at violent moments. These choices shape meaning in ways AI's default patterns cannot.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.11.C.1.5</div>
+                        <div class="standard-description">Improve writing by editing for clarity and purposeful and varied sentence structure.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students edit AI output for clarity and purpose: removing hedging that obscures meaning, varying "over-polished" sentence structure with productive imperfection, ensuring writing serves communication.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New York Standards -->
+            <div id="newyork" class="standards-content">
+                <div class="standard-section">
+                    <h2>New York State Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.3 addresses English language arts standards for reading, writing, and language through craft analysis and revision.
+                    </div>
+                    
+                    <h3>English Language Arts - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11-12R4</div>
+                        <div class="standard-description">Determine the meaning of words and phrases as they are used in a text, including figurative and connotative meanings; analyze the impact of specific word choices on meaning, tone, and mood.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students determine how word choices in The Neolithic create meaning—"warmth against his leg" versus "loyal companion"—and how AI's generic word choices produce flatness.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11-12R5</div>
+                        <div class="standard-description">Analyze how an author's choices about structure, order, and presentation of ideas affect the text.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students analyze how structural choices—restraint, brevity, subverted expectations—affect meaning. AI follows predictable structures; effective human writing surprises.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11-12W5</div>
+                        <div class="standard-description">Develop and strengthen writing by revising, editing, rewriting, or trying a new approach.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students strengthen AI-generated writing through specific revision techniques, transforming competent-but-flat prose into effective communication.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pennsylvania Standards -->
+            <div id="pennsylvania" class="standards-content">
+                <div class="standard-section">
+                    <h2>Pennsylvania Academic Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.3 addresses reading and writing standards through literary analysis and revision practice.
+                    </div>
+                    
+                    <h3>Reading, Writing, Speaking, Listening</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.3.11-12.B</div>
+                        <div class="standard-description">Analyze how an author's choices concerning structure and language contribute to meaning.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students analyze how The Neolithic author's choices—sensory specificity, earned callbacks, structural restraint—create meaning that AI's pattern-based output cannot achieve.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.4.11-12.B</div>
+                        <div class="standard-description">Write with a sharp, distinct focus identifying topic, task, and audience.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> The "invisibility principle" teaches that effective writing serves its audience without distraction. Students learn to edit AI output with focus on audience expectations and communication purpose.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.4.11-12.T</div>
+                        <div class="standard-description">Develop and strengthen writing by revising.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students develop revision skills specifically for AI-assisted writing: identifying artifacts, adding specificity, cutting hedging, finding stakes.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Illinois Standards -->
+            <div id="illinois" class="standards-content">
+                <div class="standard-section">
+                    <h2>Illinois Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.3 addresses English language arts standards through craft analysis and revision practice.
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11-12.RL.4</div>
+                        <div class="standard-description">Determine the meaning of words and phrases as they are used in the text; analyze the impact of specific word choices on meaning and tone.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students analyze how specific word choices in The Neolithic create meaning and tone—concrete sensory detail versus AI's generic abstractions.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11-12.W.5</div>
+                        <div class="standard-description">Develop and strengthen writing as needed by planning, revising, editing, rewriting, or trying a new approach.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students strengthen AI-generated writing through targeted revision: replacing generic emotion, cutting hedging, adding unexpected observations, finding stakes.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11-12.L.3</div>
+                        <div class="standard-description">Apply knowledge of language to understand how language functions in different contexts and to make effective choices for meaning or style.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students learn how language functions differently in different contexts—the "expectation mismatch" principle—and make choices that serve communication in specific contexts.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ohio Standards -->
+            <div id="ohio" class="standards-content">
+                <div class="standard-section">
+                    <h2>Ohio's Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.3 addresses English language arts standards for reading literature and writing through craft analysis and revision.
+                    </div>
+                    
+                    <h3>English Language Arts - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">RL.11-12.4</div>
+                        <div class="standard-description">Determine the meaning of words and phrases as they are used in the text, including figurative and connotative meanings.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students determine how The Neolithic author uses specific, concrete language to create meaning—contrasting with AI's tendency toward generic figurative language that "sounds meaningful but points to nothing."</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">W.11-12.5</div>
+                        <div class="standard-description">Develop and strengthen writing as needed by planning, revising, editing, rewriting, or trying a new approach.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students develop revision approaches specifically for AI-assisted writing, learning to identify and fix common AI artifacts.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">L.11-12.3</div>
+                        <div class="standard-description">Apply knowledge of language to make effective choices for meaning, style, and comprehension.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students apply the invisibility principle—making language choices that serve comprehension without distraction, matching style to context and audience expectations.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Georgia Standards -->
+            <div id="georgia" class="standards-content">
+                <div class="standard-section">
+                    <h2>Georgia Standards of Excellence</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.3 addresses English language arts standards through literary craft analysis and writing revision.
+                    </div>
+                    
+                    <h3>English Language Arts - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELAGSE11-12RL4</div>
+                        <div class="standard-description">Determine the meaning of words and phrases as they are used in the text, including figurative and connotative meanings; analyze the impact of specific word choices on meaning and tone.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students analyze word choice impact in The Neolithic passages—how "Altai's warmth against his leg" creates connection while AI's "loyal companion" creates distance.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELAGSE11-12RL5</div>
+                        <div class="standard-description">Analyze how an author's choices concerning how to structure specific parts of a text contribute to its overall structure and meaning.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students analyze structural choices: subverted expectations (not hunting), compressed character development, understatement at climax. These choices create meaning AI's predictable structures miss.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELAGSE11-12W5</div>
+                        <div class="standard-description">Develop and strengthen writing as needed by planning, revising, editing, rewriting, or trying a new approach.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students strengthen AI-generated writing through specific revision techniques targeting common AI artifacts.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- North Carolina Standards -->
+            <div id="northcarolina" class="standards-content">
+                <div class="standard-section">
+                    <h2>North Carolina Standard Course of Study</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.3 addresses English language arts standards through craft analysis and revision practice.
+                    </div>
+                    
+                    <h3>English Language Arts - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">RL.11-12.4</div>
+                        <div class="standard-description">Determine the meaning of words and phrases as they are used in the text, including figurative and connotative meanings.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students determine meaning created by specific language in The Neolithic, contrasting with AI's tendency toward hollow figurative language.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">W.11-12.5</div>
+                        <div class="standard-description">Develop and strengthen writing by planning, revising, editing, rewriting, or trying a new approach.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students develop revision skills for AI-assisted writing, learning the six editing moves that transform flat prose into effective communication.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">L.11-12.3</div>
+                        <div class="standard-description">Apply knowledge of language to make effective choices for meaning and style.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students apply the invisibility principle, making language choices that serve communication without distraction—matching style to context.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Michigan Standards -->
+            <div id="michigan" class="standards-content">
+                <div class="standard-section">
+                    <h2>Michigan Merit Curriculum Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.3 addresses English language arts standards through literary analysis and writing practice.
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">RL.11-12.4</div>
+                        <div class="standard-description">Determine the meaning of words and phrases as they are used in the text; analyze the impact of specific word choices on meaning and tone.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students analyze how word choices create meaning in The Neolithic versus how AI's generic word choices create flatness. Concrete specificity versus abstract generality.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">W.11-12.5</div>
+                        <div class="standard-description">Develop and strengthen writing by planning, revising, editing, rewriting, or trying a new approach.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students develop specific revision approaches for AI-assisted writing, transforming competent-but-flat output into effective communication.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">L.11-12.3</div>
+                        <div class="standard-description">Apply knowledge of language to understand how language functions in different contexts.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students understand how language must match context through the "expectation mismatch" principle—writing that's too polished or too rough for context distracts equally.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Virginia Standards -->
+            <div id="virginia" class="standards-content">
+                <div class="standard-section">
+                    <h2>Virginia Standards of Learning</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.3 addresses English standards through literary analysis and writing revision.
+                    </div>
+                    
+                    <h3>English</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11.4</div>
+                        <div class="standard-description">The student will read and analyze a variety of literary texts.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students analyze literary passages from The Neolithic, examining craft elements that create effective prose: sensory detail, structural restraint, earned callbacks, compression.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11.6</div>
+                        <div class="standard-description">The student will write in a variety of forms, with emphasis on persuasion and analysis.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students write analytical comparisons between AI output and human prose, and practice revision to improve AI-generated drafts.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11.7</div>
+                        <div class="standard-description">The student will self- and peer-edit writing for correct use of language, spelling, punctuation, and sentence structure.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students edit AI output for effective communication, developing skills to identify and correct AI artifacts that weaken prose.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Washington Standards -->
+            <div id="washington" class="standards-content">
+                <div class="standard-section">
+                    <h2>Washington State Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.3 addresses English language arts standards through craft analysis and revision practice.
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.RL.11-12.4</div>
+                        <div class="standard-description">Determine the meaning of words and phrases as they are used in the text; analyze the impact of specific word choices on meaning and tone.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students analyze how word choices in The Neolithic create meaning—concrete sensory language versus AI's tendency toward generic figurative language.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.W.11-12.5</div>
+                        <div class="standard-description">Develop and strengthen writing as needed by planning, revising, editing, rewriting.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students develop revision skills for AI-assisted writing, learning to identify and fix artifacts that distract from effective communication.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mississippi Standards -->
+            <div id="mississippi" class="standards-content">
+                <div class="standard-section">
+                    <h2>Mississippi College and Career Readiness Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.3 addresses English language arts standards through literary craft analysis and writing revision.
+                    </div>
+                    
+                    <h3>English Language Arts - Reading Literature</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">RL.11-12.4</div>
+                        <div class="standard-description">Determine the meaning of words and phrases as they are used in the text, including figurative and connotative meanings; analyze the impact of specific word choices.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students analyze word choice impact in The Neolithic, understanding how specific language creates meaning while generic language creates emptiness.</div>
+                    </div>
+                    
+                    <h3>Writing</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">W.11-12.5</div>
+                        <div class="standard-description">Develop and strengthen writing as needed by planning, revising, editing, rewriting, or trying a new approach.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students strengthen AI-generated writing through targeted revision: cutting hedging, adding specificity, finding stakes—transforming flat prose into effective communication.</div>
+                    </div>
+                    
+                    <h3>Language</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">L.11-12.3</div>
+                        <div class="standard-description">Apply knowledge of language to understand how language functions in different contexts, to make effective choices for meaning or style.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students apply the expectation mismatch principle—understanding that effective language choices depend on context and audience expectations.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Common Core Standards -->
+            <div id="ccss" class="standards-content">
+                <div class="standard-section">
+                    <h2>Common Core State Standards - English Language Arts</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.3 addresses reading literature, writing, and language standards through craft analysis and revision practice.
+                    </div>
+                    
+                    <h3>Reading Standards for Literature - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.RL.11-12.4</div>
+                        <div class="standard-description">Determine the meaning of words and phrases as they are used in the text, including figurative and connotative meanings; analyze the impact of specific word choices on meaning and tone.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students analyze word choices in The Neolithic—"Altai's warmth against his leg" versus generic "loyal companion"—understanding how specific language creates meaning and tone while generic choices flatten prose.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.RL.11-12.5</div>
+                        <div class="standard-description">Analyze how an author's choices concerning how to structure specific parts of a text contribute to its overall structure and meaning.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students analyze structural choices: narrative restraint (not hunting), brevity at climax ("Treen had arrived"), compression ("Old enough to hunt alone, young enough to still marvel"). These choices create meaning AI cannot replicate.</div>
+                    </div>
+                    
+                    <h3>Writing Standards - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.W.11-12.5</div>
+                        <div class="standard-description">Develop and strengthen writing as needed by planning, revising, editing, rewriting, or trying a new approach.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students develop revision skills specifically for AI-assisted writing, learning six techniques to transform competent-but-flat prose into effective communication.</div>
+                    </div>
+                    
+                    <h3>Language Standards - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.L.11-12.3</div>
+                        <div class="standard-description">Apply knowledge of language to understand how language functions in different contexts, to make effective choices for meaning or style, and to comprehend more fully when reading or listening.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students apply the invisibility principle and expectation mismatch concept—understanding that effective language choices serve communication in context, matching style to audience expectations.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.L.11-12.5</div>
+                        <div class="standard-description">Demonstrate understanding of figurative language, word relationships, and nuances in word meanings.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students demonstrate understanding of nuance by identifying AI's tendency toward "lyrics-style depth"—figurative language that sounds meaningful but points to nothing—versus human prose where metaphor earns its place.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ISTE Standards -->
+            <div id="iste" class="standards-content">
+                <div class="standard-section">
+                    <h2>ISTE Standards for Students</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.3 strongly aligns with ISTE standards for digital citizenship, knowledge construction, and creative communication.
+                    </div>
+                    
+                    <h3>1. Empowered Learner</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.1.c</div>
+                        <div class="standard-description">Students use technology to seek feedback that informs and improves their practice and to demonstrate their learning in a variety of ways.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students use AI writing tools to generate drafts, then critically evaluate the output and revise—using technology feedback to improve their practice while demonstrating understanding of effective communication.</div>
+                    </div>
+                    
+                    <h3>3. Knowledge Constructor</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.3.b</div>
+                        <div class="standard-description">Students evaluate the accuracy, perspective, credibility and relevance of information, media, data or other resources.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students evaluate AI-generated text for effectiveness—not just accuracy, but credibility and relevance. They learn that detection tools are unreliable and develop their own evaluative frameworks.</div>
+                    </div>
+                    
+                    <h3>6. Creative Communicator</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.6.a</div>
+                        <div class="standard-description">Students choose the appropriate platforms and tools for meeting the desired objectives of their creation or communication.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students learn when AI tools help communication and when they hinder it—understanding that effective AI use requires knowing when to accept, revise, or reject AI output based on communication objectives.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.6.b</div>
+                        <div class="standard-description">Students create original works or responsibly repurpose or remix digital resources into new creations.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students responsibly remix AI-generated content into new creations through revision—adding specificity, unexpected observations, and stakes that transform flat AI output into original work.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.6.d</div>
+                        <div class="standard-description">Students publish or present content that customizes the message and medium for their intended audiences.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> The expectation mismatch principle teaches students to customize writing for intended audiences—matching polish level to context so writing becomes invisible and message lands.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CSTA Standards -->
+            <div id="csta" class="standards-content">
+                <div class="standard-section">
+                    <h2>CSTA K-12 Computer Science Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.3 aligns with CSTA standards addressing AI capabilities, impacts of computing, and human-computer collaboration.
+                    </div>
+                    
+                    <h3>Algorithms and Programming (AP)</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3B-AP-08</div>
+                        <div class="standard-description">Describe how artificial intelligence drives many software and physical systems.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students observe how AI drives text generation systems—prompting Alia, examining output patterns, understanding that AI uses pattern recognition to produce prose. They see both capabilities and limitations firsthand.</div>
+                    </div>
+                    
+                    <h3>Impacts of Computing (IC)</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3A-IC-24</div>
+                        <div class="standard-description">Evaluate the ways computing impacts personal, ethical, social, economic, and cultural practices.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students evaluate AI writing's impact on communication practices—not through moral judgment ("cheating") but functional assessment (does it communicate effectively?). They consider cultural implications of AI-generated content.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3B-IC-25</div>
+                        <div class="standard-description">Evaluate computational artifacts to maximize their beneficial effects and minimize harmful effects on society.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students evaluate AI writing tools—learning to maximize benefits (efficiency, starting points) while minimizing harms (hollow prose, reader distraction) through informed revision practices.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3B-IC-27</div>
+                        <div class="standard-description">Predict how computational innovations that have transformed the world might impact diverse populations differently.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students consider how AI writing tools impact different populations: those who use them effectively versus ineffectively, those who can detect AI artifacts versus those who cannot, readers who are distracted versus engaged.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- C3 Framework -->
+            <div id="c3" class="standards-content">
+                <div class="standard-section">
+                    <h2>C3 Framework for Social Studies</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.3 aligns with C3 Framework standards for evaluating sources, communicating conclusions, and applying inquiry skills to contemporary issues.
+                    </div>
+                    
+                    <h3>Dimension 1: Developing Questions and Planning Inquiries</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D1.1.9-12</div>
+                        <div class="standard-description">Explain how a question reflects an enduring issue in the field.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> The lesson addresses enduring questions about communication, authenticity, and craft: What makes writing effective? What distinguishes genuine expression from imitation? These questions gain new urgency in the AI era.</div>
+                    </div>
+                    
+                    <h3>Dimension 3: Evaluating Sources and Using Evidence</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D3.2.9-12</div>
+                        <div class="standard-description">Evaluate the credibility of a source by examining how experts value the source.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students learn to evaluate text credibility through craft analysis—not by using detection tools (which are unreliable) but by examining whether writing has something genuine to say. Expert evaluation beats algorithmic detection.</div>
+                    </div>
+                    
+                    <h3>Dimension 4: Communicating Conclusions and Taking Informed Action</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D4.1.9-12</div>
+                        <div class="standard-description">Construct arguments using precise and knowledgeable claims, with evidence from multiple sources.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students construct arguments about what makes writing effective, using evidence from both AI output and human passages. Short answer responses require precise claims about craft techniques.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D4.2.9-12</div>
+                        <div class="standard-description">Construct explanations using reasoning, correct sequence, examples, and details.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> Students explain why specific techniques make writing effective—why "Altai's warmth against his leg" works better than "loyal companion," why restraint at violent moments hits harder than spectacle.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D4.3.9-12</div>
+                        <div class="standard-description">Present adaptations of arguments and explanations on topics of interest to others to reach audiences and venues outside the classroom.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.3 Alignment:</strong> The invisibility principle and expectation mismatch framework teach students to adapt communication for different audiences—skills transferable to any context where effective writing matters.</div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- End content -->
+    </div><!-- End container -->
+    
+    <script>
+        function showStandards(value) {
+            // Hide all standards content
+            const allContent = document.querySelectorAll('.standards-content');
+            allContent.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Show selected standards
+            if (value) {
+                const selectedContent = document.getElementById(value);
+                if (selectedContent) {
+                    selectedContent.classList.add('active');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
